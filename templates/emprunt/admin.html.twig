@@ -1,0 +1,90 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des emprunts{% endblock %}
+
+{% block body %}
+
+<h1>Gestion des emprunts</h1>
+
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>Utilisateur</th>
+            <th>Livre</th>
+            <th>Date demande</th>
+            <th>Statut</th>
+            <th>Date retour</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for emprunt in emprunts %}
+
+        <tr>
+
+            <td>
+                {{ emprunt.user.email }}
+            </td>
+
+            <td>
+                {{ emprunt.livre.titre }}
+            </td>
+
+            <td>
+                {{ emprunt.dateDemande|date('d/m/Y') }}
+            </td>
+
+            <td>
+                {{ emprunt.statut }}
+            </td>
+
+            <td>
+                {% if emprunt.dateRetour %}
+                    {{ emprunt.dateRetour|date('d/m/Y') }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+
+            <td>
+
+                {% if emprunt.statut == 'EN_ATTENTE' %}
+
+                    <a href="{{ path('app_emprunt_accepter', {'id': emprunt.id}) }}"
+                       class="btn btn-success">
+                        ✅ Accepter
+                    </a>
+
+                    <a href="{{ path('app_emprunt_refuser', {'id': emprunt.id}) }}"
+                       class="btn btn-danger">
+                        ❌ Refuser
+                    </a>
+
+                {% else %}
+
+                    -
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+    {% else %}
+
+        <tr>
+            <td colspan="6">
+                Aucune demande d'emprunt
+            </td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

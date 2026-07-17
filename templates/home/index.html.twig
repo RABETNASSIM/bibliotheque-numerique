@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+
+<h1>
+    Bienvenue {{ app.user.prenom }} {{ app.user.nom }} !
+</h1>
+
+<p>Que souhaitez-vous faire ?</p>
+
+<ul>
+
+    <li>
+        <a href="{{ path('app_livre_index') }}">
+            📚 Consulter les livres
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ path('app_genre_index') }}">
+            🏷️ Consulter les genres
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ path('app_emprunt_mes_emprunts') }}">
+            📖 Mes emprunts
+        </a>
+    </li>
+
+</ul>
+
+
+{% if is_granted('ROLE_ADMIN') %}
+
+<hr>
+
+<h2>Administration</h2>
+
+<ul>
+
+    <li>
+        <a href="{{ path('app_livre_index') }}">
+            📚 Gérer les livres
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ path('app_genre_index') }}">
+            🏷️ Gérer les genres
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ path('app_emprunt_admin') }}">
+            📖 Gérer les emprunts
+        </a>
+    </li>
+
+</ul>
+
+{% endif %}
+
+{% endblock %}

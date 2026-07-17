@@ -1,0 +1,96 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des livres{% endblock %}
+
+{% block body %}
+
+<h1>Catalogue des livres</h1>
+
+<form method="get">
+
+    <input
+        type="text"
+        name="recherche"
+        placeholder="Rechercher par titre ou auteur..."
+        value="{{ recherche }}"
+    >
+
+    <button type="submit">
+        🔍 Rechercher
+    </button>
+
+</form>
+
+<br>
+
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Popularité</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for livre in livres %}
+
+        <tr>
+
+            <td>{{ livre.id }}</td>
+
+            <td>{{ livre.titre }}</td>
+
+            <td>{{ livre.auteur }}</td>
+
+            <td>{{ livre.popularite }}</td>
+
+            <td>
+
+                <a href="{{ path('app_livre_show', {'id': livre.id}) }}">
+                    Voir
+                </a>
+
+                {% if is_granted('ROLE_ADMIN') %}
+
+                    |
+
+                    <a href="{{ path('app_livre_edit', {'id': livre.id}) }}">
+                        Modifier
+                    </a>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+    {% else %}
+
+        <tr>
+
+            <td colspan="5">
+                Aucun livre trouvé.
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% if is_granted('ROLE_ADMIN') %}
+
+    <a href="{{ path('app_livre_new') }}">
+        ➕ Ajouter un livre
+    </a>
+
+{% endif %}
+
+{% endblock %}
